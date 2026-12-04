@@ -59,12 +59,14 @@ Design for the result first. Choose the design whose control flow is simplest on
 ## Names, responsibility, and removal scope
 
 - Make function, argument, and type names show the real behavior and conditions. Make clear who is responsible for a state change and under what condition a callback must be called, and put the implementation where that responsibility lives.
+- Use the word the code already uses for a concept, not a synonym. Add a qualifier to a name only when something it must be told apart from exists.
 - Do not add implementation to a type that already receives many actions and callbacks, such as a document or app delegate, just because it is convenient. Put it in the type that owns the job, or ask where it should go if no such type exists.
 - Represent kinds of values with types, not strings. Do not merge values with different meanings into one case such as `.other`.
 - Do not hard-code a tuning value where it is used; name it and define it once. Register setting defaults in one place.
 - Do not add a keyword or construct whose effect you cannot explain. Examples are `nonisolated` and `withExtendedLifetime` when you cannot say what goes wrong without them.
 - When asked to remove a behavior, do not keep the same behavior by moving it to another layer. When asked only to disable or detach something, do not delete the implementation needed to use it again.
-- Clean up only unused APIs inside the requested scope, after checking external use and contracts that must hold. Do not widen the change to unused APIs nearby. Do not keep compatibility code just because something is `public` or `package`, and do not delete something just because it has no caller now.
+- When your change removes the last product use of a function, type, parameter, or setup step, remove that code in the same change, along with the tests that existed only for it, unless the request was only to disable or detach. A test that still calls it, or a call whose result nothing uses anymore, is not a use.
+- Clean up APIs that were already unused before the change only inside the requested scope, after checking external use and contracts that must hold. Do not widen the change to unused APIs nearby. Do not keep compatibility code just because something is `public` or `package`, and do not delete something just because it has no caller now.
 - Correct artifacts the repository generates by changing the generator and inputs tracked in the repository, so the correction survives regeneration.
 
 ## Logs, diagnostics, and test-only code
@@ -73,6 +75,7 @@ Design for the result first. Choose the design whose control flow is simplest on
 - Separate logging and diagnostic code that stays in the product into extension files named `<Type>+Debug.swift` so it does not obscure the product code.
 - Remove temporary instrumentation and experimental changes when the investigation ends. When experimenting, disable product code temporarily instead of deleting it.
 - Keep code used only by tests in the test target.
+- Write a test so that it fails when the behavior it names breaks and keeps passing when only the implementation changes. Do not assert a log line, a diagnostic value, or an internal call order that no caller depends on, and do not test an input or state that no caller can produce.
 
 ## Technical writing and change summaries
 
