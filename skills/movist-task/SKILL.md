@@ -32,7 +32,7 @@ How to read and write the board is in the repository's board rules file, which t
 
 ## Report
 
-Write the report in Korean. Refer to types, functions, and properties by their real identifiers. Leave out a part that has nothing to say; for a small task each part is one line.
+Write the report in Korean. Refer to types, functions, and properties by their real identifiers. Do not use nicknames made up during the work, and write each item so that it reads on its own. Leave out a part that has nothing to say; for a small task each part is one line.
 
 - First line: the task key and title, and the kind of work: `코드 변경`, `문서만`, or `결정만`. State the kind before anything else, so the user knows whether there is code to change.
 - `작업 위치:` the worktree path, the branch, and what the rebase did (from which commit to which, or already up to date).
@@ -40,7 +40,7 @@ Write the report in Korean. Refer to types, functions, and properties by their r
 - `제안:` the design. For each decision, say what changes for the end user. When the design rewrites noticeably more than the smallest edit would, say in one line what the smallest edit was and what the design makes simpler.
 - `고칠 곳:` the types, files, and documents to change. Mark a change to a public or package contract, a stored format, or actor isolation.
 - `겹치는 작업:` the task key, its holder, and the shared files. Give the choices: go on and coordinate in the thread, or release this task and take the next one.
-- `정하실 것:` what only the user can decide, each with your recommendation.
+- `정하실 것:` what only the user can decide. Open each item with the case it is about: for end-user behavior, which input or state and what the end user does. Then say for each choice what the end user sees, or what differs in the code when the end user sees no difference. End with your recommendation. Do not describe the case or a choice by a code path alone.
 - `확인 못 한 것:` one line each.
 - `이 작업 뒤:` the tasks that have this one in `deps` and what else each still waits on. If the user gave no key, the other ready tasks.
 
